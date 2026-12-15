@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>石垣島 5天4夜</title>
+<meta name="claude:search" content="A cute, phone-friendly travel itinerary page for a five-day trip to Ishigaki Island, Okinawa. Friends can see a countdown, flights, day-by-day schedule with check-off items, map links, travel notes, shopping and food lists. Turquoise sea and hibiscus pink style, like a shared travel planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7ef,#0b2a33);--card:light-dark(#ffffff,#123944);--ink:light-dark(#0b4450,#e9f7f6);--mute:light-dark(#5d7f86,#9cc3c7);--sea:light-dark(#11a3a6,#3cc7c4);--pink:light-dark(#ff5f86,#ff86a3);--sand:light-dark(#ffe9d2,#1b4652);--line:light-dark(#cdeceb,#24525c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:var(--sea)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:linear-gradient(180deg,#7fd8de 0%,#2fb7bd 55%,#0d8f98 100%);color:#fff;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto}
+.hero .txt{position:absolute;inset:0;padding:22px 20px;display:flex;flex-direction:column;justify-content:flex-start;max-width:720px;margin:0 auto}
+.hero small{font-size:14px;opacity:.95}
+.hero h1{font-size:clamp(32px,9vw,48px);line-height:1.1;margin:6px 0 4px;font-weight:900;text-shadow:0 2px 10px rgba(0,60,70,.25)}
+.hero p{margin:0;font-size:16px;font-weight:700}
+.hero small,.hero h1,.hero p{animation:up .8s both}.hero h1{animation-delay:.12s}.hero p{animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.wave{animation:wave 6s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateX(60px)}}
+.foam{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.glow{transform-origin:330px 70px;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.18);opacity:.1}}
+.palm{transform-origin:215px 135px;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.cloud{animation:drift 26s linear infinite}.c2{animation-duration:38s}
+@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(440px)}}
+.bird{animation:fly 14s linear infinite}
+@keyframes fly{0%{transform:translate(-30px,110px)}50%{transform:translate(200px,80px)}100%{transform:translate(430px,100px)}}
+.flower{transform-box:fill-box;transform-origin:center;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.star{transform-box:fill-box;transform-origin:center;animation:sway 2.5s ease-in-out infinite alternate}
+</style>
+<header class="hero">
+  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="cloud"><ellipse cx="80" cy="60" rx="34" ry="12" fill="#fff" opacity=".85"/><ellipse cx="100" cy="52" rx="22" ry="12" fill="#fff" opacity=".85"/></g>
+    <g class="cloud c2"><ellipse cx="230" cy="40" rx="26" ry="9" fill="#fff" opacity=".7"/><ellipse cx="244" cy="34" rx="16" ry="9" fill="#fff" opacity=".7"/></g>
+    <circle class="glow" cx="330" cy="70" r="48" fill="#ffe27a" opacity=".25"/>
+    <circle cx="330" cy="70" r="34" fill="#ffe27a"/>
+    <g class="bird"><path d="M0 0 q6 -6 12 0 q6 -6 12 0" fill="none" stroke="#fff" stroke-width="2"/></g>
+    <path d="M0 190 Q100 170 200 188 T400 182 V300 H0Z" fill="#0f9aa2"/>
+    <path d="M150 196 Q215 140 300 192Z" fill="#3a9a5b"/>
+    <path d="M205 165 l10 -30 l10 30" fill="none" stroke="#6b4a2b" stroke-width="3"/>
+    <path class="palm" d="M215 135 q-22 -4 -30 8 M215 135 q20 -8 30 4 M215 135 q-6 -18 -20 -18 M215 135 q10 -16 24 -12" fill="none" stroke="#2e7d4a" stroke-width="5" stroke-linecap="round"/>
+    <rect x="236" y="168" width="34" height="18" fill="#fff3e0"/>
+    <path d="M230 170 L253 152 L276 170Z" fill="#d9573b"/>
+    <path class="wave" d="M-100 220 Q-50 210 0 222 T100 220 T200 222 T300 220 T400 222 T500 216 V300 H-100Z" fill="#41c4c6" opacity=".9"/>
+    <path d="M0 250 Q60 238 120 252 T240 250 T400 246 V300 H0Z" fill="#fde7c8"/>
+    <g class="flower" fill="#ff5f86"><circle cx="60" cy="262" r="6"/><circle cx="52" cy="268" r="6"/><circle cx="68" cy="268" r="6"/><circle cx="56" cy="276" r="6"/><circle cx="64" cy="276" r="6"/><circle cx="60" cy="270" r="3" fill="#ffe27a"/></g>
+    <g class="foam" fill="#fff" opacity=".9"><path d="M300 236 q8 -6 16 0 q8 -6 16 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M40 230 q8 -6 16 0" stroke="#fff" stroke-width="2" fill="none"/></g>
+    <g transform="translate(320 270)"><path class="star" d="M0 0 l4 -10 l4 10 l10 2 l-8 6 l2 10 l-8 -5 l-8 5 l2 -10 l-8 -6z" fill="#ffb347"/></g>
+  </svg>
+  <div class="txt">
+    <small>八重山的海 ♡ ISHIGAKI</small>
+    <h1>石垣島<br>5天4夜</h1>
+    <p>2027/3/12（五）～3/16（二）</p>
+  </div>
+</header>
+
+<style>
+.count{margin:-26px 0 0;position:relative;background:var(--card);border:2px dashed var(--pink);border-radius:22px;text-align:center;padding:14px 12px 12px;box-shadow:0 8px 24px rgba(15,120,130,.15)}
+.count b{display:block;font-size:52px;line-height:1.05;color:var(--pink);font-weight:900}
+.count b span{font-size:20px;margin-left:4px}
+.count div{font-size:14px;color:var(--mute)}
+.count{animation:pop .7s .35s both cubic-bezier(.3,1.5,.5,1)}
+.count b{animation:beat 2.4s 1.2s ease-in-out infinite}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes beat{0%,100%{transform:scale(1)}10%{transform:scale(1.08)}20%{transform:scale(1)}}
+.fl,.stay,.wx{animation:up .6s both}.fl.back{animation-delay:.1s}
+.fl:hover,.c:hover{transform:translateY(-2px);transition:transform .2s}
+</style>
+<div class="wrap"><section class="count">
+  <div>♡ 距離出發還有 ♡</div>
+  <b><output id="days"></output><span>天</span></b>
+  <div>2027/3/12 · 石垣島見 🌺</div>
+</section></div>
+
+<style>
+.flights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.fl{border-radius:20px;padding:12px 14px;background:var(--sand)}
+.fl.back{background:light-dark(#ffe3ea,#3a2733)}
+.tag{display:inline-block;background:var(--sea);color:#fff;border-radius:999px;padding:1px 12px;font-size:14px;font-weight:700}
+.fl.back .tag{background:var(--pink)}
+.fl .no{float:right;font-weight:700;color:var(--mute);font-size:14px}
+.fl .t{font-size:24px;font-weight:900;margin-top:6px;line-height:1.2}
+.fl .r{font-size:14px;color:var(--mute)}
+.stay{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-size:15px}
+@media(max-width:520px){.flights{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+<section class="flights">
+  <div class="fl"><span class="tag">去程</span><span class="no">IT736</span>
+    <div class="t">06:35 → 08:35</div><div class="r">3/12（五）· 桃園 → 石垣</div></div>
+  <div class="fl back"><span class="tag">回程</span><span class="no">IT737</span>
+    <div class="t">09:25 → 09:35</div><div class="r">3/16（二）· 石垣 → 桃園</div></div>
+</section>
+<div class="stay">🏨 <b>3/12</b>　Hotel TUKA MIIKA（ホテル十日三日）<br><span style="color:var(--mute);font-size:14px">沖縄県石垣市八島町1丁目8-1<br>電話 0980-87-9674 · 入住 15:00 · 退房 11:00</span><br><a href="https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E7%9C%8C%E7%9F%B3%E5%9E%A3%E5%B8%82%E5%85%AB%E5%B3%B6%E7%94%BA1-8-1" target="_blank" rel="noopener" style="font-size:14px">📍 地圖</a></div>
+<div class="stay">🏨 <b>3/13–3/15</b>　東橫INN 沖繩石垣島<br><span style="color:var(--mute);font-size:14px">電話 0980-88-1045 · 入住 15:00 · 退房 10:00</span><br><a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E6%A8%AAINN%20%E6%B2%96%E7%B8%84%E7%9F%B3%E5%9E%A3%E5%B3%B6" target="_blank" rel="noopener" style="font-size:14px">📍 地圖</a></div>
+</div>
+
+<style>
+.wx{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.wx h2{font-size:18px;margin:0 0 8px}
+.wxr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
+.wxr div{background:var(--bg);border-radius:12px;padding:6px 2px;font-size:13px}
+.wxr b{display:block;font-size:20px;line-height:1.3}
+.wx p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<div class="wrap"><section class="wx">
+  <h2>⛅ 3 月石垣天氣</h2>
+  <div class="wxr">
+    <div>3/12<b>☀️</b>19–24°</div><div>3/13<b>⛅</b>19–24°</div><div>3/14<b>☀️</b>19–24°</div><div>3/15<b>🌦️</b>19–24°</div><div>3/16<b>⛅</b>19–24°</div>
+  </div>
+  <p>以上是 3 月的平均氣溫，不是實際預報，出發前一週記得再查。早晚和海邊風大，要帶防風外套；海水偏冷，適合拍照，不太適合下水。</p>
+</section></div>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;margin-top:8px}
+.tabrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 16px;max-width:720px;margin:0 auto}
+.tabrow button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--pink);background:var(--card);color:var(--pink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.tabrow button[aria-selected=true]{background:var(--pink);color:#fff}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+</style>
+<nav class="tabs"><div class="tabrow" role="tablist" id="tabs">
+  <button role="tab" data-p="plan" aria-selected="true">📅 行程</button>
+  <button role="tab" data-p="notes">📝 須知</button>
+  <button role="tab" data-p="map">📍 地圖</button>
+  <button role="tab" data-p="food">🍜 美食</button>
+  <button role="tab" data-p="shop">🛍️ 購物</button>
+</div></nav>
+
+<style>
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:4px 0 12px}
+.days button{background:none;border:0;font:inherit;color:var(--mute);cursor:pointer;padding:4px 0;min-height:44px}
+.days i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 2px;border:2px dashed var(--sea);border-radius:50%;font-style:normal;font-size:22px;background:var(--card)}
+.days b{display:block;font-size:13px;color:var(--sea)}
+.days span{font-size:13px}
+.days button[aria-selected=true] i{background:var(--sea);border-style:solid}
+.days button[aria-selected=true] span{color:var(--ink);font-weight:700}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dh h3{margin:0;font-size:20px;line-height:1.3}
+.prog{font-size:14px;color:var(--mute)}
+.bar{height:8px;border-radius:9px;background:var(--line);margin:8px 0 12px;overflow:hidden}
+.bar div{height:100%;background:var(--pink);width:0;transition:width .3s}
+.tip{background:var(--sand);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+ol.st{list-style:none;padding:0;margin:0}
+ol.st li{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.tm{font-weight:700;color:var(--sea);font-size:15px;padding-top:2px}
+.st h4{margin:0;font-size:17px;line-height:1.35}
+.st p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.st a{font-size:14px;text-decoration:none}
+.ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:transparent}
+.ck[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+li.done h4{text-decoration:line-through;opacity:.6}
+.panel.on{animation:up .4s both}
+ol.st li{animation:up .45s both}
+.ck.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.3)}}
+.days button[aria-selected=true] i{animation:hop .5s}
+@keyframes hop{40%{transform:translateY(-8px)}}
+.tabrow button{transition:background .2s,color .2s,transform .15s}.tabrow button:active{transform:scale(.94)}
+.bar div{transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.cards .c{animation:up .45s both}
+</style>
+<main class="wrap">
+<section class="panel on" id="plan">
+  <div class="days" role="tablist" id="days-nav"></div>
+  <div id="day"></div>
+</section>
+
+<section class="panel" id="notes"></section>
+<section class="panel" id="map"></section>
+<section class="panel" id="food"></section>
+<section class="panel" id="shop"></section>
+</main>
+
+<style>
+.cards{display:grid;gap:10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.c h4{margin:0 0 2px;font-size:17px}
+.c p{margin:0;font-size:14px;color:var(--mute)}
+.c .go{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;text-decoration:none}
+.sec{font-size:18px;margin:18px 0 8px;color:var(--pink)}
+.sec:first-child{margin-top:4px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:28px 16px 40px}
+</style>
+<footer>完成項目會記在你自己的手機上 ♡ 大家各自打勾互不影響</footer>
+
+<script>
+{
+const g=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const D=[
+{d:'D1',ic:'🚲',lb:'市區',t:'3/12（五）抵達・市區腳踏車',tip:'今天騎「石垣島 76.29k」環島路線：76.3 km、爬升 527 m，屬中等難度。一早 06:35 的班機睡得少，記得補水補給，日落約 18:40 前要回到市區。晚上確認明天的船班時間。',s:[
+ ['08:35','IT736 抵達石垣機場','搭機場巴士或計程車到市區，約 30–40 分','新石垣空港'],
+ ['上午','到 TUKA MIIKA 寄放行李','15:00 才能入住，先寄放行李再輕裝出門','沖縄県石垣市八島町1-8-1'],
+ ['10:00','取車出發','起點 24.355170, 124.137740','24.355170,124.137740'],
+ ['白天','環島騎行 76.3 km','爬升 527 m，依 GPX 路線騎，沿途停靠拍照、午餐',''],
+ ['傍晚','回市區還車','日落前回到市區',''],
+ ['晚上','入住 TUKA MIIKA','','沖縄県石垣市八島町1-8-1'],
+ ['晚上','市區晚餐＋730 交差點散步','騎完早點休息','730交差点 石垣']]},
+{d:'D2',ic:'🐃',lb:'竹富島',t:'3/13（六）竹富島',tip:'今天要換飯店：先退房，把行李寄放到東橫INN再去搭船。船程約 15 分，班次多、不用預約。島上很多店只收現金，回程末班船時間依季節調整，上船前先查好。',s:[
+ ['8:00','TUKA MIIKA 退房','',''],
+ ['8:15','行李寄放東橫INN','15:00 才能入住，先寄放行李','東横INN 沖縄石垣島'],
+ ['8:45','石垣港離島碼頭 → 竹富島','先買來回船票','石垣港離島ターミナル'],
+ ['9:00','租腳踏車','租車店會到港口接駁','竹富島 レンタサイクル'],
+ ['9:30','水牛車遊紅瓦屋聚落','約 30 分鐘，有三線琴伴唱','竹富島 水牛車'],
+ ['11:30','島上午餐','店家少、會排隊，提早去','竹富島 食堂'],
+ ['13:00','皆治濱（星砂之濱）','沙地鬆軟，腳踏車要牽著走','皆治浜 竹富島'],
+ ['13:45','Kondoi 海灘','島上最美的淺灘，拍照首選','コンドイ浜'],
+ ['15:00','西棧橋','經典拍照點','西桟橋 竹富島'],
+ ['16:00','搭船回石垣，入住東橫INN','','東横INN 沖縄石垣島'],
+ ['18:30','晚餐：石垣牛 MARU','週六很難訂位，要提早預約','石垣牛 MARU 石垣島'],
+ ['飯後','ゲンキみるく 優格奶昔','營業到 21:00','石垣島の牛乳屋さんのお店 ゲンキみるく']]},
+{d:'D3',ic:'🚐',lb:'包車',t:'3/14（日）包車環島一日',tip:'逆時針繞島，路線不走回頭路。如果包車只訂 8 小時，就把御神崎排在川平灣之後，5 點左右回市區。下雨的話跟 3/15 對調。',s:[
+ ['8:30','包車從飯店出發','',''],
+ ['9:15','玉取崎展望台','可以同時看到兩邊的海','玉取崎展望台'],
+ ['10:15','平久保崎燈台','島的最北端，風很大','平久保崎灯台'],
+ ['12:15','午餐：米原、川平一帶','北部餐廳很少，在這區吃最方便','川平 ランチ'],
+ ['13:30','米原海灘','散步拍照','米原ビーチ'],
+ ['14:30','川平灣＋川平公園','搭玻璃船約 30 分，下午海的顏色最漂亮','川平湾'],
+ ['16:30','底地海灘','淺灘很平靜，休息一下','底地ビーチ'],
+ ['17:45','御神崎看夕陽','日落約 18:40','御神崎'],
+ ['19:30','回市區吃晚餐','','']]},
+{d:'D4',ic:'🌴',lb:'自由日',t:'3/15（一）自由日／雨天備案',tip:'如果 3/14 下雨，就把包車跟今天對調。兩個選項擇一。',s:[
+ ['全天','選項A：西表島＋由布島一日遊','從石垣港出發的跟團行程，水牛車渡海、紅樹林','西表島 由布島'],
+ ['全天','選項B：市區慢遊','公設市場、商店街買伴手禮、咖啡廳、SPA','石垣市公設市場'],
+ ['晚上','最後一晚：島料理居酒屋','有些店有三線琴現場表演','石垣島 島唄 居酒屋'],
+ ['睡前','整理行李','確認計程車預約時間','']]},
+{d:'D5',ic:'✈️',lb:'回家',t:'3/16（二）回台灣',tip:'4 人加行李箱，一般計程車可能放不下，要叫大型車或兩台車。',s:[
+ ['前一晚','預約計程車','',''],
+ ['6:45','東橫INN 退房出發','到機場約 30 分',''],
+ ['7:20','抵達機場國際線報到','航廈小，人潮集中','新石垣空港 国際線'],
+ ['9:25','✈️ IT737 石垣 → 桃園','09:35 抵達桃園','']]}
+];
+
+const N=[['出發前',[
+ ['Visit Japan Web','出發前先填好入境與海關資料，入境時出示 QR code。'],
+ ['包車與晚餐預約','包車確認日期與時數；3/13 週六石垣牛晚餐要提早訂位。'],
+ ['3/16 計程車','4 人加行李箱，要叫大型車或兩台車；也可以請東橫INN櫃台幫忙叫車。'],
+ ['3/13 換飯店','早上從 TUKA MIIKA 退房，行李先寄放東橫INN（入住 15:00）再出發去竹富島。'],
+ ['3/12 一早的班機','06:35 起飛，要 4:30 左右到桃園機場，前一晚要訂好交通。']]],
+ ['帶什麼',[
+ ['防風外套','3 月早晚與海邊風大。'],
+ ['防曬、太陽眼鏡','紫外線比台灣還強。'],
+ ['現金','竹富島和小店多半只收現金。'],
+ ['插頭','日本是 100V、雙平腳，台灣電器多半可以直接用。']]],
+ ['當地提醒',[
+ ['船班受天氣影響','風浪大時會停航，搭船前看船公司公告。'],
+ ['竹富島禮節','聚落是居民的家，別進民宅或爬石牆拍照。'],
+ ['星砂','可以撿一點留念，別整袋帶走。']]]];
+
+const F=[['口袋名單',[
+ ['石垣牛 MARU','石垣牛燒肉，網友大推，要先訂位。','石垣牛 MARU 石垣島'],
+ ['ゲンキみるく 牛乳屋','石垣島牛乳店，必點優格奶昔和牛奶布丁，有乳牛模型可以拍照，營業到 21:00。','石垣島の牛乳屋さんのお店 ゲンキみるく']]],
+ ['必吃',[
+ ['石垣牛','燒肉或壽司都好吃，熱門店要預約。','石垣牛 焼肉'],
+ ['八重山蕎麥麵','細圓麵配清爽高湯，早餐午餐都適合。','八重山そば'],
+ ['海葡萄、苦瓜炒蛋','居酒屋必點島料理。','石垣島 居酒屋'],
+ ['Blue Seal 冰淇淋','沖繩代表冰品，紫芋、鹽金楚糕口味。','ブルーシール 石垣'],
+ ['島豆腐','綿密濃郁，常在早餐或定食出現。','']]]];
+
+const S=[['伴手禮',[
+ ['石垣島辣油','沖繩辣油代表，配什麼都好吃。','石垣島ラー油'],
+ ['黑糖','八重山產黑糖，送人很方便。',''],
+ ['金楚糕（ちんすこう）','沖繩經典酥餅，口味很多。',''],
+ ['石垣之鹽','在地海鹽，伴手禮店都買得到。','石垣の塩'],
+ ['泡盛','沖繩的米酒，小瓶裝好攜帶。','']]],
+ ['逛街地點',[
+ ['石垣市公設市場','市場與伴手禮一次買齊。','石垣市公設市場'],
+ ['Euglena Mall 商店街','有屋頂的商店街，下雨也能逛。','ユーグレナモール']]]];
+
+const maps=[];D.forEach(d=>d.s.forEach(x=>{if(x[3]&&!maps.some(m=>m[1]===x[3]))maps.push([d.t.split('（')[0]+'　'+x[1],x[3]])}));
+
+let done={};try{done=JSON.parse(localStorage.getItem('isg-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('isg-done',JSON.stringify(done))}catch(e){}};
+let cur=0;
+
+const nav=document.getElementById('days-nav');
+nav.innerHTML=D.map((d,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===cur}"><b>${d.d}</b><i>${d.ic}</i><span>${esc(d.lb)}</span></button>`).join('');
+
+function renderDay(){
+ const d=D[cur],n=d.s.length,k=d.s.filter((x,j)=>done[d.d+'-'+j]).length;
+ document.getElementById('day').innerHTML=`<div class="dh"><h3>${esc(d.t)}</h3><span class="prog">完成 ${k} / ${n}</span></div>
+ <div class="bar"><div style="width:${Math.round(k/n*100)}%"></div></div>
+ <div class="tip">💡 ${esc(d.tip)}</div>
+ <ol class="st">${d.s.map((x,j)=>{const on=!!done[d.d+'-'+j];return `<li class="${on?'done':''}" style="animation-delay:${j*60}ms"><span class="tm">${esc(x[0])}</span><div><h4>${esc(x[1])}</h4>${x[2]?`<p>${esc(x[2])}</p>`:''}${x[3]?`<a href="${g(x[3])}" target="_blank" rel="noopener">📍 地圖</a>`:''}</div><button class="ck" data-k="${d.d}-${j}" aria-pressed="${on}" aria-label="完成 ${esc(x[1])}">✓</button></li>`}).join('')}</ol>`;
+ [...nav.children].forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
+}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;renderDay()});
+document.getElementById('day').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const k=b.dataset.k;done[k]=!done[k];if(!done[k])delete done[k];save();
+ const on=!!done[k];b.setAttribute('aria-pressed',on);b.closest('li').classList.toggle('done',on);
+ b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
+ const d=D[cur],n=d.s.length,c=d.s.filter((x,j)=>done[d.d+'-'+j]).length;
+ const box=document.getElementById('day');box.querySelector('.prog').textContent=`完成 ${c} / ${n}`;box.querySelector('.bar div').style.width=Math.round(c/n*100)+'%';
+ if(c===n)burst(b)});
+function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('span');s.textContent=['🌺','✨','🐚','⭐'][i%4];s.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top}px;font-size:18px;pointer-events:none;z-index:9;transition:transform .9s ease-out,opacity .9s`;document.body.appendChild(s);const a=Math.random()*Math.PI*2,dist=60+Math.random()*70;requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform=`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist-40}px) rotate(${a*90}deg)`;s.style.opacity='0'}));setTimeout(()=>s.remove(),1000)}}
+
+const list=(groups,withMap)=>groups.map(([h,items])=>`<h3 class="sec">${esc(h)}</h3><div class="cards">${items.map((x,j)=>`<div class="c" style="animation-delay:${j*60}ms"><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p>${withMap&&x[2]?`<a class="go" href="${g(x[2])}" target="_blank" rel="noopener">📍 在地圖上找</a>`:''}</div>`).join('')}</div>`).join('');
+document.getElementById('notes').innerHTML=list(N,false);
+document.getElementById('food').innerHTML=list(F,true);
+document.getElementById('shop').innerHTML=list(S,true);
+document.getElementById('map').innerHTML=`<h3 class="sec">所有景點</h3><div class="cards">${maps.map(m=>`<a class="c" style="text-decoration:none;color:inherit" href="${g(m[1])}" target="_blank" rel="noopener"><h4>${esc(m[0])}</h4><p>點一下打開 Google 地圖 →</p></a>`).join('')}</div>`;
+
+const tabs=document.getElementById('tabs');
+const show=p=>{document.querySelectorAll('.panel').forEach(s=>s.classList.toggle('on',s.id===p));[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p))};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.p)});
+
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dep=new Date(2027,2,12);
+const left=Math.round((dep-t0)/864e5);
+const out=document.getElementById('days'),goal=Math.max(left,0);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)out.textContent=goal;
+else{const t1=performance.now(),tick=t=>{const p=Math.min((t-t1)/1200,1);out.textContent=Math.round(goal*(1-(1-p)**3));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+const td=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const idx={'2027-3-12':0,'2027-3-13':1,'2027-3-14':2,'2027-3-15':3,'2027-3-16':4}[`${td.getFullYear()}-${td.getMonth()+1}-${td.getDate()}`];
+if(idx!==undefined)cur=idx;
+renderDay();
+}
+</script>
+</body>
+</html>
