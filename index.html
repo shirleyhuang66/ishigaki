@@ -196,6 +196,18 @@ ol.st li{animation:up .45s both}
 .c .go{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;text-decoration:none}
 .sec{font-size:18px;margin:18px 0 8px;color:var(--pink)}
 .sec:first-child{margin-top:4px}
+.clh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cnt{font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 12px}
+ul.cl{list-style:none;margin:0;padding:4px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+ul.cl li+li{border-top:1px dashed var(--line)}
+ul.cl label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;cursor:pointer}
+ul.cl input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--sea);border-radius:50%;background:var(--card);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+ul.cl input::after{content:"✓";color:#fff;font-size:15px;opacity:0}
+ul.cl input:checked{background:var(--pink);border-color:var(--pink);animation:bump .4s}
+ul.cl input:checked::after{opacity:1}
+ul.cl b{display:block;font-weight:700;font-size:16px;line-height:1.4}
+ul.cl small{display:block;font-size:14px;color:var(--mute)}
+ul.cl li.done b{text-decoration:line-through;opacity:.55}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:28px 16px 40px}
 </style>
 <footer>完成項目會記在你自己的手機上 ♡ 大家各自打勾互不影響</footer>
@@ -312,7 +324,14 @@ document.getElementById('day').addEventListener('click',e=>{const b=e.target.clo
 function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('span');s.textContent=['🌺','✨','🐚','⭐'][i%4];s.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top}px;font-size:18px;pointer-events:none;z-index:9;transition:transform .9s ease-out,opacity .9s`;document.body.appendChild(s);const a=Math.random()*Math.PI*2,dist=60+Math.random()*70;requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform=`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist-40}px) rotate(${a*90}deg)`;s.style.opacity='0'}));setTimeout(()=>s.remove(),1000)}}
 
 const list=(groups,withMap)=>groups.map(([h,items])=>`<h3 class="sec">${esc(h)}</h3><div class="cards">${items.map((x,j)=>`<div class="c" style="animation-delay:${j*60}ms"><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p>${withMap&&x[2]?`<a class="go" href="${g(x[2])}" target="_blank" rel="noopener">📍 在地圖上找</a>`:''}</div>`).join('')}</div>`).join('');
-document.getElementById('notes').innerHTML=list(N,false);
+const CL=[
+ ['todo','✅ 預約待辦',[['預約包車 3/14','確認時數，8 小時或 10 小時以上'],['預約石垣牛 MARU','3/13（六）18:30・4 人'],['預約 3/16 計程車','06:45 東橫INN，大型車或兩台'],['預約電動腳踏車','3/12 環島用'],['決定 3/15 行程','西表島跟團要提早報名']]],
+ ['prep','✏️ 出發前清單',[['填寫 Visit Japan Web','入境與海關 QR code'],['換日幣現金','竹富島、小店多只收現金'],['網卡或 eSIM',''],['旅遊保險',''],['下載 GPX 騎車路線',''],['確認航班時間','06:35 起飛，約 4:30 到桃園機場']]],
+ ['pack','🧳 行李清單',[['護照','效期要超過回國日'],['防風外套','3 月海邊風大'],['防曬乳・太陽眼鏡・帽子','紫外線比台灣強'],['好走的鞋＋拖鞋',''],['行動電源・充電線','插頭與台灣相同，免轉接'],['常備藥',''],['騎車用：手套、水壺、袖套',''],['環保袋・零錢包','']]]];
+const notes=document.getElementById('notes');
+const clCount=k=>{const g=CL.find(c=>c[0]===k);return `${g[2].filter((r,j)=>done[k+j]).length} / ${g[2].length}`};
+notes.innerHTML=CL.map(([k,h,items])=>`<div class="sec clh"><span>${esc(h)}</span><span class="cnt" data-c="${k}">${clCount(k)}</span></div><ul class="cl">${items.map((r,j)=>`<li class="${done[k+j]?'done':''}"><label><input type="checkbox" data-k="${k+j}" ${done[k+j]?'checked':''}><span><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</span></label></li>`).join('')}</ul>`).join('')+list([N[2]],false);
+notes.addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(!i)return;const k=i.dataset.k;if(i.checked)done[k]=1;else delete done[k];save();i.closest('li').classList.toggle('done',i.checked);const g=k.replace(/\d+$/,'');notes.querySelector(`[data-c=${g}]`).textContent=clCount(g)});
 document.getElementById('food').innerHTML=list(F,true);
 document.getElementById('shop').innerHTML=list(S,true);
 document.getElementById('map').innerHTML=`<h3 class="sec">所有景點</h3><div class="cards">${maps.map(m=>`<a class="c" style="text-decoration:none;color:inherit" href="${g(m[1])}" target="_blank" rel="noopener"><h4>${esc(m[0])}</h4><p>點一下打開 Google 地圖 →</p></a>`).join('')}</div>`;
