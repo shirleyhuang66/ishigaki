@@ -140,6 +140,7 @@ button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
   <button role="tab" data-p="map">📍 地圖</button>
   <button role="tab" data-p="food">🍜 美食</button>
   <button role="tab" data-p="shop">🛍️ 購物</button>
+  <button role="tab" data-p="money">💰 記帳</button>
   <button role="tab" data-p="notes">🧳 準備</button>
 </div></nav>
 
@@ -186,6 +187,35 @@ ol.st li{animation:up .45s both}
 <section class="panel" id="map"></section>
 <section class="panel" id="food"></section>
 <section class="panel" id="shop"></section>
+<section class="panel" id="money">
+  <div class="mtot"><div><small>我的花費（個人＋我分到的部分）</small><b id="mt-y">¥0</b><span id="mt-t">≈ NT$0</span></div>
+    <label class="rate">匯率 1 日圓 =<input id="m-rate" type="number" step="0.001" inputmode="decimal"> 台幣</label></div>
+  <div id="m-cat" class="mcat"></div>
+  <details class="mmem"><summary>👭 同行成員（點開修改名字）</summary>
+    <div id="m-mem" class="memg"></div>
+    <label class="meme">我是<select id="m-me"></select></label>
+  </details>
+  <form id="m-form" class="mform">
+    <div class="seg" id="m-type"><button type="button" data-t="me" aria-pressed="true">🙋 個人</button><button type="button" data-t="sh" aria-pressed="false">👭 分帳</button></div>
+    <div class="row2"><label>日期<select id="m-day"></select></label><label>分類<select id="m-cat-s"></select></label></div>
+    <label>項目<input id="m-item" placeholder="例如：石垣牛 MARU 晚餐" maxlength="40"></label>
+    <div class="row2"><label>金額（日圓）<input id="m-amt" type="number" inputmode="numeric" min="1" placeholder="0"></label><label>付款<select id="m-pay"></select></label></div>
+    <div id="m-sh" class="msh" hidden>
+      <label>誰先付錢<select id="m-payer"></select></label>
+      <div><span class="lbl">分給誰（平分）</span><div id="m-who" class="whos"></div></div>
+    </div>
+    <button type="submit" class="mbtn">＋ 記一筆</button>
+  </form>
+  <div id="m-list"></div>
+  <div id="m-settle"></div>
+  <div class="mexp">
+    <button type="button" id="m-xlsx" class="mbtn2">📥 匯出 Excel</button>
+    <p class="mnote">Excel 有三個工作表：所有明細、分帳結算、我的分類統計。請用 GitHub 網址在手機或電腦的瀏覽器打開才能下載，在 Claude App 裡預覽時沒辦法下載檔案。</p>
+    <textarea id="m-code" readonly rows="4" hidden></textarea>
+  </div>
+  <p class="mnote">記帳只存在這支手機上，不會同步給朋友。分帳建議由一個人負責記，最後按「複製分帳結果」貼到 LINE 群組。匯率是預設的估計值，請改成實際換匯的匯率。</p>
+  <div id="m-toast" class="toast" hidden></div>
+</section>
 </main>
 
 <style>
@@ -208,6 +238,70 @@ ul.cl input:checked::after{opacity:1}
 ul.cl b{display:block;font-weight:700;font-size:16px;line-height:1.4}
 ul.cl small{display:block;font-size:14px;color:var(--mute)}
 ul.cl li.done b{text-decoration:line-through;opacity:.55}
+.rmap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 8px 4px;margin-bottom:12px}
+.rmap h4{margin:4px 8px 0;font-size:16px}
+.rmap svg{display:block;width:100%;height:auto;max-height:560px}
+.rmap .land{fill:light-dark(#cfeccf,#24503f);stroke:light-dark(#8cc79a,#3c7a5f);stroke-width:2}
+.rmap .sea{fill:light-dark(#dff3f6,#0f3640)}
+.rmap .route{fill:none;stroke:var(--pink);stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.rmap .pin circle{fill:var(--sea);stroke:#fff;stroke-width:2.5}
+.rmap .pin.h circle{fill:var(--pink)}
+.rmap .pin text{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.rmap .lb{fill:var(--ink);font-size:12.5px;font-weight:700;paint-order:stroke;stroke:light-dark(#fff,#0b2a33);stroke-width:4px;stroke-linejoin:round}
+.rmap small{display:block;font-size:12px;color:var(--mute);margin:0 8px 4px}
+.rmap .pin{animation:pinup .5s both cubic-bezier(.3,1.6,.5,1)}
+@keyframes pinup{from{opacity:0;transform:translateY(-10px)}}
+.mtot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;background:var(--sea);color:#fff;border-radius:20px;padding:14px 16px}
+.mtot small{display:block;font-size:14px}
+.mtot b{display:block;font-size:34px;line-height:1.1}
+.mtot span{font-size:15px}
+.rate{font-size:13px;display:flex;align-items:center;gap:4px}
+.rate input{width:76px;font:inherit;font-size:16px;padding:4px 6px;border-radius:10px;border:0;color:var(--ink);background:#fff}
+.mcat{margin:12px 0;display:grid;gap:6px}
+.mcat div{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.mcat i{display:block;height:10px;border-radius:9px;background:var(--pink);min-width:4px;transition:width .4s}
+.mform{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:10px}
+.mform label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.mform input,.mform select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.mform input:focus,.mform select:focus{outline:none;border-color:var(--sea)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mbtn,.mbtn2{min-height:46px;border-radius:999px;border:0;background:var(--pink);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.mbtn:active,.mbtn2:active{transform:scale(.97)}
+.mbtn2{background:var(--card);color:var(--sea);border:2px solid var(--sea);width:100%}
+.mday{margin:14px 0 6px;font-weight:700;display:flex;justify-content:space-between;font-size:15px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 12px;margin-bottom:6px;animation:up .35s both}
+.mrow b{display:block;font-size:16px;line-height:1.35}
+.mrow small{font-size:13px;color:var(--mute)}
+.mrow strong{font-size:16px;white-space:nowrap}
+.mrow button{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;border-radius:50%}
+.mempty{text-align:center;color:var(--mute);padding:18px 0;font-size:15px}
+.mmem{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.mmem summary{cursor:pointer;font-weight:700;min-height:28px}
+.memg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.memg input,.meme select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.meme{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:999px;padding:4px;gap:4px}
+.seg button{min-height:42px;border:0;border-radius:999px;background:none;font:inherit;font-weight:700;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
+.msh{display:grid;gap:10px;background:var(--sand);border-radius:14px;padding:10px 12px}
+.msh .lbl{font-size:14px;color:var(--mute)}
+.whos{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.whos label{display:flex!important;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)!important;font-size:15px!important;cursor:pointer}
+.whos input{width:18px!important;height:18px;min-height:0!important;accent-color:var(--pink);margin:0}
+.mrow .shb{display:inline-block;font-size:12px;background:var(--sand);border-radius:999px;padding:0 8px;margin-left:4px;color:var(--ink)}
+.settle{margin-top:18px;background:var(--card);border:2px dashed var(--pink);border-radius:20px;padding:12px 14px}
+.settle h3{margin:0 0 8px;font-size:18px}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px;margin-bottom:10px}
+.bal .p{color:var(--sea);font-weight:700}.bal .n{color:var(--pink);font-weight:700}
+.tf{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.tf li{background:var(--sand);border-radius:12px;padding:8px 12px;font-size:16px}
+.tf b{color:var(--pink)}
+.mexp{margin-top:16px;display:grid;gap:6px}
+.mexp textarea{width:100%;font:13px/1.4 monospace;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card);color:var(--ink)}
+.mnote{font-size:13px;color:var(--mute);margin:4px 2px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 18px;display:flex;gap:10px;align-items:center;font-size:15px;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.toast button{min-height:36px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:inherit;font-weight:700;padding:0 14px;cursor:pointer}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:28px 16px 40px}
 </style>
 <footer>完成項目會記在你自己的手機上 ♡ 大家各自打勾互不影響</footer>
@@ -218,47 +312,74 @@ const g=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const D=[
-{d:'D1',ic:'🚲',lb:'市區',t:'3/12（五）抵達・市區腳踏車',tip:'今天騎「石垣島 76.29k」環島路線：76.3 km、爬升 527 m，屬中等難度。一早 06:35 的班機睡得少，記得補水補給，日落約 18:40 前要回到市區。晚上確認明天的船班時間。',s:[
- ['08:35','IT736 抵達石垣機場','搭機場巴士或計程車到市區，約 30–40 分','新石垣空港'],
- ['上午','到 TUKA MIIKA 寄放行李','15:00 才能入住，先寄放行李再輕裝出門','沖縄県石垣市八島町1-8-1'],
- ['10:00','取車出發','起點 24.355170, 124.137740','24.355170,124.137740'],
- ['白天','環島騎行 76.3 km','爬升 527 m，依 GPX 路線騎，沿途停靠拍照、午餐',''],
- ['傍晚','回市區還車','日落前回到市區',''],
- ['晚上','入住 TUKA MIIKA','','沖縄県石垣市八島町1-8-1'],
- ['晚上','市區晚餐＋730 交差點散步','騎完早點休息','730交差点 石垣']]},
-{d:'D2',ic:'🐃',lb:'竹富島',t:'3/13（六）竹富島',tip:'今天要換飯店：先退房，把行李寄放到東橫INN再去搭船。船程約 15 分，班次多、不用預約。島上很多店只收現金，回程末班船時間依季節調整，上船前先查好。',s:[
- ['8:00','TUKA MIIKA 退房','',''],
- ['8:15','行李寄放東橫INN','15:00 才能入住，先寄放行李','東横INN 沖縄石垣島'],
- ['8:45','石垣港離島碼頭 → 竹富島','先買來回船票','石垣港離島ターミナル'],
- ['9:00','租腳踏車','租車店會到港口接駁','竹富島 レンタサイクル'],
- ['9:30','水牛車遊紅瓦屋聚落','約 30 分鐘，有三線琴伴唱','竹富島 水牛車'],
- ['11:30','島上午餐','店家少、會排隊，提早去','竹富島 食堂'],
+{d:'D1',ic:'🚲',lb:'抵達',t:'3/12（五）抵達・環島騎行',tip:'電輔車已租好，騎車路線由朋友安排。3/12 入住時記得問 TUKA MIIKA：隔天退房後能不能把行李寄放到下午 4 點。',s:[
+ ['06:35','IT736 桃園出發','約 04:30 到桃園機場',''],
+ ['08:35','抵達石垣機場','','新石垣空港'],
+ ['—','入住 TUKA MIIKA','','沖縄県石垣市八島町1-8-1']]},
+{d:'D2',ic:'🐃',lb:'竹富島',t:'3/13（六）竹富島',tip:'退房後行李先寄放在 TUKA MIIKA，傍晚回來再拿去東橫INN。島上多只收現金，回程末班船時間先查好。',s:[
+ ['08:00','TUKA MIIKA 退房，行李寄放在飯店','',''],
+ ['08:15','走路去離島碼頭','','石垣港離島ターミナル'],
+ ['08:45','搭船去竹富島','船程約 15 分，買來回票','石垣港離島ターミナル'],
+ ['09:00','租腳踏車','租車店會到港口接駁','竹富島 レンタサイクル'],
+ ['09:30','水牛車遊紅瓦屋聚落','約 30 分，三線琴伴唱','竹富島 水牛車'],
+ ['10:00','騎車逛聚落、竹富郵局','空檔時間，自由拍照','竹富郵便局'],
+ ['11:30','島上午餐','店少會排隊，提早去','竹富島 食堂'],
  ['13:00','皆治濱（星砂之濱）','沙地鬆軟，腳踏車要牽著走','皆治浜 竹富島'],
- ['13:45','Kondoi 海灘','島上最美的淺灘，拍照首選','コンドイ浜'],
- ['15:00','西棧橋','經典拍照點','西桟橋 竹富島'],
- ['16:00','搭船回石垣，入住東橫INN','','東横INN 沖縄石垣島'],
- ['18:30','晚餐：石垣牛 MARU','週六很難訂位，要提早預約','石垣牛 MARU 石垣島'],
- ['飯後','ゲンキみるく 優格奶昔','營業到 21:00','石垣島の牛乳屋さんのお店 ゲンキみるく']]},
-{d:'D3',ic:'🚐',lb:'包車',t:'3/14（日）包車環島一日',tip:'逆時針繞島，路線不走回頭路。如果包車只訂 8 小時，就把御神崎排在川平灣之後，5 點左右回市區。下雨的話跟 3/15 對調。',s:[
- ['8:30','包車從飯店出發','',''],
- ['9:15','玉取崎展望台','可以同時看到兩邊的海','玉取崎展望台'],
- ['10:15','平久保崎燈台','島的最北端，風很大','平久保崎灯台'],
- ['12:15','午餐：米原、川平一帶','北部餐廳很少，在這區吃最方便','川平 ランチ'],
+ ['13:45','Kondoi 海灘','島上最美的淺灘','コンドイ浜'],
+ ['14:45','西棧橋','經典拍照點','西桟橋 竹富島'],
+ ['15:25','還腳踏車，搭接駁車去碼頭','',''],
+ ['16:00','搭船回石垣','',''],
+ ['16:10','回 TUKA MIIKA 拿行李','','沖縄県石垣市八島町1-8-1'],
+ ['16:20','走路到東橫INN','約 1.5 km，20 分鐘','東横INN 沖縄石垣島'],
+ ['16:40','入住東橫INN，休息','',''],
+ ['18:30','晚餐：石垣牛 MARU','週六難訂，要先預約','石垣牛 MARU 石垣島'],
+ ['20:00','市區自由散步','',''],
+ ['21:00','回飯店','住宿：東橫INN（第 1 晚）','']]},
+{d:'D3',ic:'🌿',lb:'西表島',t:'3/14（日）西表島＋由布島＋購物',tip:'套裝一日遊選從大原港進出的行程比較穩，回程時間以行程表為準。週日記得查公設市場和商店街有沒有公休。',s:[
+ ['06:45','東橫INN 早餐','早餐 06:30–09:00',''],
+ ['07:30','走路去離島碼頭','約 10–15 分','石垣港離島ターミナル'],
+ ['07:45','到船公司櫃台報到','',''],
+ ['08:00','石垣港 → 西表島大原港','船程約 40 分',''],
+ ['09:00','仲間川紅樹林遊船','日本最大的紅樹林','仲間川 マングローブ クルーズ'],
+ ['10:30','搭觀光巴士到西表島東岸','',''],
+ ['11:00','坐水牛車渡海到由布島','單程約 15 分','由布島'],
+ ['12:00','由布島午餐，逛植物園','','由布島 亜熱帯植物楽園'],
+ ['13:30','坐水牛車回西表島，搭巴士回大原港','',''],
+ ['14:30','搭船回石垣','以行程表為準',''],
+ ['15:40','ゲンキみるく','優格奶昔、牛奶布丁','石垣島の牛乳屋さんのお店 ゲンキみるく'],
+ ['16:10','石垣市公設市場','','石垣市公設市場'],
+ ['16:45','ユーグレナ商店街，買伴手禮','','ユーグレナモール'],
+ ['17:30','回東橫INN 放戰利品，休息','',''],
+ ['18:30','晚餐：島料理居酒屋','','石垣島 島唄 居酒屋'],
+ ['20:00','搭計程車去唐吉訶德','大濱高田原462-1，營業到 02:00','ドン・キホーテ 石垣店'],
+ ['20:15','唐吉訶德購物','滿 5,000 日圓可退稅，帶護照',''],
+ ['21:45','搭計程車回飯店','',''],
+ ['22:00','回飯店休息','住宿：東橫INN（第 2 晚）','']]},
+{d:'D4',ic:'🚐',lb:'包車',map:1,t:'3/15（一）包車環島＋超市',tip:'逆時針繞島一圈，包車約 12 小時，記得跟司機說好最後停 San-A。日落約 18:40。',s:[
+ ['07:30','東橫INN 早餐','',''],
+ ['08:30','包車從東橫INN 出發','',''],
+ ['09:15','玉取崎展望台','兩側海景','玉取崎展望台'],
+ ['10:15','平久保崎燈台','島的最北端，風大','平久保崎灯台'],
+ ['12:15','在米原、川平一帶吃午餐','北部餐廳少','川平 ランチ'],
  ['13:30','米原海灘','散步拍照','米原ビーチ'],
- ['14:30','川平灣＋川平公園','搭玻璃船約 30 分，下午海的顏色最漂亮','川平湾'],
- ['16:30','底地海灘','淺灘很平靜，休息一下','底地ビーチ'],
- ['17:45','御神崎看夕陽','日落約 18:40','御神崎'],
- ['19:30','回市區吃晚餐','','']]},
-{d:'D4',ic:'🌴',lb:'自由日',t:'3/15（一）自由日／雨天備案',tip:'如果 3/14 下雨，就把包車跟今天對調。兩個選項擇一。',s:[
- ['全天','選項A：西表島＋由布島一日遊','從石垣港出發的跟團行程，水牛車渡海、紅樹林','西表島 由布島'],
- ['全天','選項B：市區慢遊','公設市場、商店街買伴手禮、咖啡廳、SPA','石垣市公設市場'],
- ['晚上','最後一晚：島料理居酒屋','有些店有三線琴現場表演','石垣島 島唄 居酒屋'],
- ['睡前','整理行李','確認計程車預約時間','']]},
-{d:'D5',ic:'✈️',lb:'回家',t:'3/16（二）回台灣',tip:'4 人加行李箱，一般計程車可能放不下，要叫大型車或兩台車。',s:[
- ['前一晚','預約計程車','',''],
- ['6:45','東橫INN 退房出發','到機場約 30 分',''],
- ['7:20','抵達機場國際線報到','航廈小，人潮集中','新石垣空港 国際線'],
- ['9:25','✈️ IT737 石垣 → 桃園','09:35 抵達桃園','']]}
+ ['14:30','川平灣，搭玻璃船','約 30 分','川平湾'],
+ ['15:45','前往底地海灘','',''],
+ ['16:00','底地海灘','淺灘平靜','底地ビーチ'],
+ ['17:00','咖啡廳下午茶休息','彈性安排',''],
+ ['18:00','御神崎燈台看夕陽','','御神崎灯台'],
+ ['19:00','前往 San-A 石垣City','',''],
+ ['19:40','San-A 石垣City 超市購物','營業到 22:00','サンエー石垣シティ'],
+ ['20:30','回東橫INN，包車結束','',''],
+ ['20:45','市區最後一晚的晚餐','建議先訂位',''],
+ ['22:00','回飯店整理行李','住宿：東橫INN（第 3 晚）','']]},
+{d:'D5',ic:'✈️',lb:'回家',t:'3/16（二）回台灣',tip:'4 人加行李箱，要叫大型車或兩台車，可以請東橫INN 櫃台代叫。',s:[
+ ['06:00','起床、盥洗、確認行李','',''],
+ ['06:30','東橫INN 早餐','06:30 開始，要吃快一點',''],
+ ['06:45','東橫INN 退房，搭預約好的計程車','到機場約 30 分',''],
+ ['07:20','抵達機場國際線，辦理報到','','新石垣空港 国際線'],
+ ['08:00','安檢、候機','',''],
+ ['09:25','✈️ IT737 石垣起飛','',''],
+ ['09:35','抵達桃園機場','','']]}
 ];
 
 const N=[['出發前',[
@@ -295,7 +416,9 @@ const S=[['伴手禮',[
  ['泡盛','沖繩的米酒，小瓶裝好攜帶。','']]],
  ['逛街地點',[
  ['石垣市公設市場','市場與伴手禮一次買齊。','石垣市公設市場'],
- ['Euglena Mall 商店街','有屋頂的商店街，下雨也能逛。','ユーグレナモール']]]];
+ ['Euglena Mall 商店街','有屋頂的商店街，下雨也能逛。','ユーグレナモール'],
+ ['San-A 石垣City','當地大型超市，零食、調味料、泡盛比較便宜。每天 9:00–22:00。','サンエー石垣シティ'],
+ ['唐吉訶德','藥妝零食一次買齊，營業到 02:00。滿 5,000 日圓可退稅。','ドン・キホーテ 石垣店']]]];
 
 const maps=[];D.forEach(d=>d.s.forEach(x=>{if(x[3]&&!maps.some(m=>m[1]===x[3]))maps.push([d.t.split('（')[0]+'　'+x[1],x[3]])}));
 
@@ -306,11 +429,23 @@ let cur=0;
 const nav=document.getElementById('days-nav');
 nav.innerHTML=D.map((d,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===cur}"><b>${d.d}</b><i>${d.ic}</i><span>${esc(d.lb)}</span></button>`).join('');
 
+
+const STOPS=[['東橫INN',24.33853,124.14863,'h',-1],['玉取崎',24.49054,124.27891,'',-1],['平久保崎',24.61033,124.31598,'',-1],['米原',24.45303,124.18561,'',0],['川平灣',24.45101,124.14372,'',2],['底地',24.46579,124.12396,'',0],['御神崎',24.45262,124.0786,'',2],['San-A',24.33765,124.18378,'h',1]];
+const COAST=[[24.333,124.15],[24.336,124.19],[24.352,124.222],[24.372,124.243],[24.405,124.258],[24.44,124.268],[24.472,124.273],[24.5,124.288],[24.53,124.3],[24.57,124.312],[24.612,124.322],[24.606,124.305],[24.572,124.291],[24.535,124.276],[24.507,124.262],[24.488,124.246],[24.472,124.222],[24.459,124.19],[24.463,124.162],[24.455,124.147],[24.47,124.127],[24.466,124.1],[24.456,124.073],[24.44,124.079],[24.42,124.1],[24.396,124.125],[24.37,124.116],[24.346,124.104],[24.334,124.128]];
+const P=(la,lo)=>[(lo-124.04)*1200,(24.64-la)*1320];
+function smooth(pts){let s='';for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];s+=(i?'Q':'M'+((pts[pts.length-1][0]+a[0])/2).toFixed(1)+' '+((pts[pts.length-1][1]+a[1])/2).toFixed(1)+'Q')+a[0].toFixed(1)+' '+a[1].toFixed(1)+' '+m[0].toFixed(1)+' '+m[1].toFixed(1)}return s+'Z'}
+function routeMap(){
+ const c=COAST.map(x=>P(x[0],x[1])),st=STOPS.map(x=>P(x[1],x[2]));
+ const order=[0,1,2,3,4,5,6,7,0],route='M'+order.map(i=>st[i].map(v=>v.toFixed(1)).join(' ')).join(' L');
+ const lbl=(n,[x,y],pos)=>{const o=[[0,-16,'middle'],[14,4,'start'],[0,24,'middle']][pos]||[-14,4,'end'];return `<text class="lb" x="${(x+o[0]).toFixed(1)}" y="${(y+o[1]).toFixed(1)}" text-anchor="${o[2]}">${esc(n)}</text>`};
+ const pins=STOPS.slice(0,7).map((s,i)=>`<g class="pin ${s[3]}" style="animation-delay:${i*90}ms"><circle cx="${st[i][0].toFixed(1)}" cy="${st[i][1].toFixed(1)}" r="11"/><text x="${st[i][0].toFixed(1)}" y="${st[i][1].toFixed(1)}">${i?i:'宿'}</text></g>`).join('')+`<g class="pin h" style="animation-delay:630ms"><circle cx="${st[7][0].toFixed(1)}" cy="${st[7][1].toFixed(1)}" r="11"/><text x="${st[7][0].toFixed(1)}" y="${st[7][1].toFixed(1)}">7</text></g>`;
+ return `<div class="rmap"><h4>🗺️ 今日包車路線</h4><svg viewBox="0 0 370 440" role="img" aria-label="石垣島包車路線圖：東橫INN、玉取崎、平久保崎、米原、川平灣、底地、御神崎、San-A"><rect class="sea" width="370" height="440" rx="14"/><path class="land" d="${smooth(c)}"/><text x="215" y="330" style="fill:var(--mute);font-size:15px;font-weight:700" text-anchor="middle">石垣島</text><text x="340" y="420" style="fill:var(--mute);font-size:13px" text-anchor="middle">N ↑</text><path class="route" d="${route}"/>${pins}${STOPS.map((s,i)=>lbl(s[0],st[i],s[4])).join('')}</svg><small>示意路線，非實際道路。點下方景點的「📍 地圖」可導航。</small></div>`;
+}
 function renderDay(){
  const d=D[cur],n=d.s.length,k=d.s.filter((x,j)=>done[d.d+'-'+j]).length;
  document.getElementById('day').innerHTML=`<div class="dh"><h3>${esc(d.t)}</h3><span class="prog">完成 ${k} / ${n}</span></div>
  <div class="bar"><div style="width:${Math.round(k/n*100)}%"></div></div>
- <div class="tip">💡 ${esc(d.tip)}</div>
+ <div class="tip">💡 ${esc(d.tip)}</div>${d.map?routeMap():''}
  <ol class="st">${d.s.map((x,j)=>{const on=!!done[d.d+'-'+j];return `<li class="${on?'done':''}" style="animation-delay:${j*60}ms"><span class="tm">${esc(x[0])}</span><div><h4>${esc(x[1])}</h4>${x[2]?`<p>${esc(x[2])}</p>`:''}${x[3]?`<a href="${g(x[3])}" target="_blank" rel="noopener">📍 地圖</a>`:''}</div><button class="ck" data-k="${d.d}-${j}" aria-pressed="${on}" aria-label="完成 ${esc(x[1])}">✓</button></li>`}).join('')}</ol>`;
  [...nav.children].forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
 }
@@ -325,9 +460,10 @@ function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<14;i++){cons
 
 const list=(groups,withMap)=>groups.map(([h,items])=>`<h3 class="sec">${esc(h)}</h3><div class="cards">${items.map((x,j)=>`<div class="c" style="animation-delay:${j*60}ms"><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p>${withMap&&x[2]?`<a class="go" href="${g(x[2])}" target="_blank" rel="noopener">📍 在地圖上找</a>`:''}</div>`).join('')}</div>`).join('');
 const CL=[
- ['todo','✅ 預約待辦',[['預約包車 3/14','確認時數，8 小時或 10 小時以上'],['預約石垣牛 MARU','3/13（六）18:30・4 人'],['預約 3/16 計程車','06:45 東橫INN，大型車或兩台'],['預約電動腳踏車','3/12 環島用'],['決定 3/15 行程','西表島跟團要提早報名']]],
+ ['bk','✅ 預約待辦',[['3/14 西表島一日遊','大原港進出・4 人・回程約 14:30；問能否飯店集合、停航能否改期'],['3/15 包車','08:30–20:30 約 12 小時，最後停 San-A 約 1 小時'],['3/13 石垣牛 MARU','18:30・4 人，週六要早點訂'],['3/16 計程車','06:45 東橫INN，大型車或兩台，可請櫃台代叫'],['3/15 最後一晚晚餐','20:45，先訂位或選營業較晚的店']]],
+ ['cf','🔎 確認事項',[['TUKA MIIKA 寄放行李','3/13 退房後寄放到 16:10，入住時問櫃台'],['竹富島末班船、租車接駁時間',''],['3/14 週日營業','公設市場、ユーグレナ商店街有沒有公休']]],
  ['prep','✏️ 出發前清單',[['填寫 Visit Japan Web','入境與海關 QR code'],['換日幣現金','竹富島、小店多只收現金'],['網卡或 eSIM',''],['旅遊保險',''],['下載 GPX 騎車路線',''],['確認航班時間','06:35 起飛，約 4:30 到桃園機場']]],
- ['pack','🧳 行李清單',[['護照','效期要超過回國日'],['防風外套','3 月海邊風大'],['防曬乳・太陽眼鏡・帽子','紫外線比台灣強'],['好走的鞋＋拖鞋',''],['行動電源・充電線','插頭與台灣相同，免轉接'],['常備藥',''],['騎車用：手套、水壺、袖套',''],['環保袋・零錢包','']]]];
+ ['pack','🧳 行李清單',[['護照','效期要超過回國日'],['防風外套','3 月海邊風大'],['防曬乳・太陽眼鏡・帽子','紫外線比台灣強'],['好走的鞋＋拖鞋',''],['行動電源・充電線','插頭與台灣相同，免轉接'],['常備藥',''],['騎車用：手套、水壺、袖套',''],['環保袋・折疊袋','購物戰利品用']]]];
 const notes=document.getElementById('notes');
 const clCount=k=>{const g=CL.find(c=>c[0]===k);return `${g[2].filter((r,j)=>done[k+j]).length} / ${g[2].length}`};
 notes.innerHTML=CL.map(([k,h,items])=>`<div class="sec clh"><span>${esc(h)}</span><span class="cnt" data-c="${k}">${clCount(k)}</span></div><ul class="cl">${items.map((r,j)=>`<li class="${done[k+j]?'done':''}"><label><input type="checkbox" data-k="${k+j}" ${done[k+j]?'checked':''}><span><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</span></label></li>`).join('')}</ul>`).join('')+list([N[2]],false);
@@ -335,6 +471,102 @@ notes.addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if
 document.getElementById('food').innerHTML=list(F,true);
 document.getElementById('shop').innerHTML=list(S,true);
 document.getElementById('map').innerHTML=`<h3 class="sec">所有景點</h3><div class="cards">${maps.map(m=>`<a class="c" style="text-decoration:none;color:inherit" href="${g(m[1])}" target="_blank" rel="noopener"><h4>${esc(m[0])}</h4><p>點一下打開 Google 地圖 →</p></a>`).join('')}</div>`;
+
+
+/* ---- 記帳＋分帳 ---- */
+const MD=[['2027-03-12','3/12（五）'],['2027-03-13','3/13（六）'],['2027-03-14','3/14（日）'],['2027-03-15','3/15（一）'],['2027-03-16','3/16（二）']];
+const MC={'餐飲':'餐飲','交通':'娛樂旅遊','購物':'購物','伴手禮':'購物','門票活動':'娛樂旅遊','住宿':'娛樂旅遊','其他':'其他'};
+const MP=['現金','信用卡','電子支付'];
+let M={rate:0.21,list:[]};try{const x=JSON.parse(localStorage.getItem('isg-money')||'null');if(x&&Array.isArray(x.list))M=x}catch(e){}
+if(!Array.isArray(M.mem)||M.mem.length!==4)M.mem=['我','朋友A','朋友B','朋友C'];
+if(!(M.me>=0&&M.me<4))M.me=0;
+const msave=()=>{try{localStorage.setItem('isg-money',JSON.stringify(M))}catch(e){}};
+const $=id=>document.getElementById(id);
+const yen=n=>'¥'+Math.round(n).toLocaleString('en-US');
+const nt=n=>'NT$'+Math.round(n*M.rate).toLocaleString('en-US');
+const nm=i=>M.mem[i]||('成員'+(i+1));
+function td0(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+/* share of member i in entry x */
+function shareOf(x,i){if(!x.sh)return i===M.me?x.amt:0;return x.who.includes(i)?x.amt/x.who.length:0}
+let mtype='me';
+$('m-day').innerHTML=MD.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('');
+$('m-cat-s').innerHTML=Object.keys(MC).map(c=>`<option>${c}</option>`).join('');
+$('m-pay').innerHTML=MP.map(c=>`<option>${c}</option>`).join('');
+$('m-rate').value=M.rate;
+{const t=td0(),k=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;if(MD.some(d=>d[0]===k))$('m-day').value=k}
+function memUI(){
+ $('m-mem').innerHTML=M.mem.map((n,i)=>`<input data-mi="${i}" value="${esc(n)}" maxlength="10" aria-label="成員 ${i+1} 名字">`).join('');
+ memSel();
+}
+function memSel(){
+ $('m-me').innerHTML=M.mem.map((n,i)=>`<option value="${i}" ${i===M.me?'selected':''}>${esc(nm(i))}</option>`).join('');
+ const pv=$('m-payer').value;
+ $('m-payer').innerHTML=M.mem.map((n,i)=>`<option value="${i}">${esc(nm(i))}</option>`).join('');
+ $('m-payer').value=pv!==''&&pv!=null&&+pv<4?pv:M.me;
+ const chk=[...$('m-who').querySelectorAll('input')].map(c=>c.checked);
+ $('m-who').innerHTML=M.mem.map((n,i)=>`<label><input type="checkbox" value="${i}" ${chk.length?(chk[i]?'checked':''):'checked'}>${esc(nm(i))}</label>`).join('');
+}
+$('m-mem').addEventListener('input',e=>{const i=e.target.dataset.mi;if(i==null)return;M.mem[+i]=e.target.value.trim()||('成員'+(+i+1));msave();memSel();mrender()});
+$('m-me').addEventListener('change',()=>{M.me=+$('m-me').value;msave();mrender()});
+$('m-type').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mtype=b.dataset.t;[...$('m-type').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('m-sh').hidden=mtype!=='sh'});
+function settle(){
+ const sh=M.list.filter(x=>x.sh);if(!sh.length)return '';
+ const bal=[0,0,0,0];let tot=0;
+ sh.forEach(x=>{tot+=x.amt;bal[x.payer]+=x.amt;x.who.forEach(i=>bal[i]-=x.amt/x.who.length)});
+ const cr=bal.map((v,i)=>[i,v]).filter(a=>a[1]>0.5).sort((a,b)=>b[1]-a[1]),db=bal.map((v,i)=>[i,-v]).filter(a=>a[1]>0.5).sort((a,b)=>b[1]-a[1]);
+ const tf=[];let ci=0,di=0;
+ while(ci<cr.length&&di<db.length){const m=Math.min(cr[ci][1],db[di][1]);tf.push([db[di][0],cr[ci][0],m]);cr[ci][1]-=m;db[di][1]-=m;if(cr[ci][1]<0.5)ci++;if(db[di][1]<0.5)di++}
+ settle.txt=`石垣島分帳（共同支出 ${yen(tot)}）\n`+(tf.length?tf.map(t=>`${nm(t[0])} → ${nm(t[1])}　${yen(t[2])}（約 ${nt(t[2])}）`).join('\n'):'大家已經互不相欠')+`\n（匯率 1 日圓 = ${M.rate} 台幣）`;
+ return `<div class="settle"><h3>👭 分帳結算</h3><p class="mnote">共同支出 ${yen(tot)}，每人實際負擔：</p>
+ <div class="bal">${M.mem.map((n,i)=>{const s=sh.reduce((a,x)=>a+shareOf(x,i),0),v=bal[i];return `<span>${esc(nm(i))}　負擔 ${yen(s)}</span><span class="${v>=0?'p':'n'}">${v>=0.5?'應收 '+yen(v):v<=-0.5?'應付 '+yen(-v):'剛好'}</span>`}).join('')}</div>
+ <ul class="tf">${tf.length?tf.map(t=>`<li>${esc(nm(t[0]))} → ${esc(nm(t[1]))}　<b>${yen(t[2])}</b> <small>（約 ${nt(t[2])}）</small></li>`).join(''):'<li>大家已經互不相欠 🎉</li>'}</ul>
+ <button type="button" id="m-scopy" class="mbtn2">複製分帳結果（貼到 LINE）</button></div>`;
+}
+function mrender(){
+ const mine=M.list.reduce((s,x)=>s+shareOf(x,M.me),0);
+ $('mt-y').textContent=yen(mine);$('mt-t').textContent='≈ '+nt(mine);
+ const by={};M.list.forEach(x=>{const v=shareOf(x,M.me);if(v)by[x.cat]=(by[x.cat]||0)+v});
+ const mx=Math.max(1,...Object.values(by));
+ $('m-cat').innerHTML=Object.keys(by).sort((a,b)=>by[b]-by[a]).map(c=>`<div><span>${esc(c)}</span><i style="width:${by[c]/mx*100}%"></i><span>${yen(by[c])}</span></div>`).join('');
+ if(!M.list.length){$('m-list').innerHTML='<p class="mempty">還沒有紀錄，從上面記第一筆吧 🌺</p>';$('m-settle').innerHTML='';return}
+ $('m-list').innerHTML=MD.filter(d=>M.list.some(x=>x.date===d[0])).map(d=>{const rows=M.list.filter(x=>x.date===d[0]);return `<div class="mday"><span>${d[1]}</span><span>我 ${yen(rows.reduce((s,x)=>s+shareOf(x,M.me),0))}</span></div>`+rows.map(x=>`<div class="mrow"><div><b>${esc(x.item)}${x.sh?'<span class="shb">分帳</span>':''}</b><small>${esc(x.cat)}・${esc(x.pay)}${x.sh?`・${esc(nm(x.payer))}先付・${x.who.length} 人平分，每人 ${yen(x.amt/x.who.length)}`:''}</small></div><strong>${yen(x.amt)}</strong><button type="button" data-del="${x.id}" aria-label="刪除 ${esc(x.item)}">×</button></div>`).join('')}).join('');
+ $('m-settle').innerHTML=settle();
+}
+$('m-form').addEventListener('submit',e=>{e.preventDefault();const amt=Math.round(+$('m-amt').value),item=$('m-item').value.trim()||$('m-cat-s').value;
+ if(!(amt>0)){$('m-amt').focus();return}
+ const x={id:Date.now(),date:$('m-day').value,item,amt,cat:$('m-cat-s').value,pay:$('m-pay').value,created:Date.now()};
+ if(mtype==='sh'){const who=[...$('m-who').querySelectorAll('input:checked')].map(c=>+c.value);if(!who.length){toast('請至少選一個人分帳');return}x.sh=1;x.payer=+$('m-payer').value;x.who=who}
+ M.list.push(x);msave();mrender();
+ $('m-item').value='';$('m-amt').value='';toast('已記下 '+yen(amt)+(x.sh?'（分帳）':''))});
+let undo=null,tt;
+function toast(t,u){const el=$('m-toast');el.innerHTML=`<span>${esc(t)}</span>`+(u?'<button type="button" id="m-undo">復原</button>':'');el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{el.hidden=true;undo=null},4000)}
+$('m-toast').addEventListener('click',e=>{if(e.target.id==='m-undo'&&undo){M.list.push(undo);M.list.sort((a,b)=>a.created-b.created);msave();mrender();undo=null;$('m-toast').hidden=true}});
+$('m-list').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=M.list.findIndex(x=>x.id==b.dataset.del);if(i<0)return;undo=M.list.splice(i,1)[0];msave();mrender();toast('已刪除 '+undo.item,1)});
+$('m-settle').addEventListener('click',async e=>{if(e.target.id!=='m-scopy')return;try{await navigator.clipboard.writeText(settle.txt);toast('已複製分帳結果')}catch(err){const ta=$('m-code');ta.value=settle.txt;ta.hidden=false;ta.select();toast('請長按下方文字框複製')}});
+$('m-rate').addEventListener('input',()=>{const r=+$('m-rate').value;if(r>0){M.rate=r;msave();mrender()}});
+function loadX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+$('m-xlsx').addEventListener('click',async()=>{
+ if(!M.list.length){toast('還沒有紀錄可以匯出');return}
+ toast('正在產生 Excel…');
+ try{await loadX()}catch(e){toast('載入失敗，請確認網路後再試');return}
+ const r=M.rate,dl=d=>(MD.find(x=>x[0]===d)||[,d])[1];
+ const rows=[['日期','項目','分類','付款','類型','先付的人','分給誰','總金額(日圓)','我的金額(日圓)','我的金額(台幣)']];
+ M.list.forEach(x=>{const m=shareOf(x,M.me);rows.push([dl(x.date),x.item,x.cat,x.pay,x.sh?'分帳':'個人',x.sh?nm(x.payer):nm(M.me),x.sh?x.who.map(nm).join('、'):nm(M.me),x.amt,Math.round(m),Math.round(m*r)])});
+ const tm=M.list.reduce((s,x)=>s+shareOf(x,M.me),0);
+ rows.push([],['合計','','','','','','',M.list.reduce((s,x)=>s+x.amt,0),Math.round(tm),Math.round(tm*r)],['匯率','1 日圓 = '+r+' 台幣']);
+ const sh=M.list.filter(x=>x.sh),bal=[0,0,0,0];sh.forEach(x=>{bal[x.payer]+=x.amt;x.who.forEach(i=>bal[i]-=x.amt/x.who.length)});
+ const st=[['成員','先付總額(日圓)','實際負擔(日圓)','應收(+)／應付(-)(日圓)','應收／應付(台幣)']];
+ M.mem.forEach((n,i)=>{const paid=sh.filter(x=>x.payer===i).reduce((s,x)=>s+x.amt,0),own=sh.reduce((s,x)=>s+shareOf(x,i),0);st.push([nm(i),paid,Math.round(own),Math.round(bal[i]),Math.round(bal[i]*r)])});
+ settle();st.push([],['轉帳建議'],...String(settle.txt||'沒有分帳紀錄').split('\n').map(t=>[t]));
+ const by={};M.list.forEach(x=>{const v=shareOf(x,M.me);if(v)by[x.cat]=(by[x.cat]||0)+v});
+ const ct=[['分類','我的金額(日圓)','我的金額(台幣)'],...Object.keys(by).map(c=>[c,Math.round(by[c]),Math.round(by[c]*r)]),['合計',Math.round(tm),Math.round(tm*r)]];
+ const wb=XLSX.utils.book_new(),mk=(a,w)=>{const s=XLSX.utils.aoa_to_sheet(a);s['!cols']=w.map(x=>({wch:x}));return s};
+ XLSX.utils.book_append_sheet(wb,mk(rows,[12,22,9,9,6,10,22,13,14,14]),'明細');
+ XLSX.utils.book_append_sheet(wb,mk(st,[14,15,15,20,16]),'分帳結算');
+ XLSX.utils.book_append_sheet(wb,mk(ct,[12,15,15]),'我的分類統計');
+ try{XLSX.writeFile(wb,'石垣島記帳_'+nm(M.me)+'.xlsx');toast('已下載 Excel')}catch(e){toast('這裡不能下載，請改用 GitHub 網址開啟')}
+});
+memUI();mrender();
 
 const tabs=document.getElementById('tabs');
 const show=p=>{document.querySelectorAll('.panel').forEach(s=>s.classList.toggle('on',s.id===p));[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p))};
